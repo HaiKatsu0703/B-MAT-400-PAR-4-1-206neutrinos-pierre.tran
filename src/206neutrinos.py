@@ -8,8 +8,24 @@
 
 from os import truncate
 from src.calc import get_rms_avr
+from src.calc import harmonic_avr_single
+from src.calc import arith_mean
 import math as m
 import sys
+
+
+class neutrinos:
+    nv = 0
+    a_mean = 0
+    r_mean = 0
+    h_mean = 0
+    sd = 0
+
+def init_class(argv, z):
+    z.nv = int(argv[1])
+    z.a_mean = int(argv[2])
+    z.h_mean = int(argv[3])
+    z.sd = int(argv[4])
 
 def error(argv):
     if (len(argv) != 5):
@@ -22,20 +38,39 @@ def error(argv):
             return False
     return True
 
-def arith_mean(n, a, new_value):
-    res = 0
-    i = 0
-    res = ((a * n) + new_value) / (n + 1)
-    return (res)
+def check_input(str):
+    if (str == "END"):
+        return False
+    if str.isdigit() == 0:
+        print("Argument not a number")
+        return False
+    return True
+
+def loop(z):
+    while (1):
+        str_input = input("Enter next value: ")
+        if (check_input(str_input) == False):
+            break
+        z.nv += 1
+        z.a_mean = arith_mean(z.nv, z.a_mean, int(str_input))
+        print("\tNumber of values:    " + str(z.nv))
+        z.r_mean = get_rms_avr(z.sd, z.a_mean)
+        z.r_mean = m.trunc(z.r_mean * 100)
+        print("\tStandard deviation:  " + str(0))
+        print("\tArithmetic mean:     " + str(round(z.a_mean, 2)))
+        print("\tRoot mean square:    " + str(z.r_mean / 100))
+        print("\tHarmonic mean:       " + str(0) + "\n")
+
 
 def main(argv):
     if error(argv) == False:
         exit(84)
-    x = arith_mean(int(argv[1]), int(argv[2]), 299042);
-    print("rms:" + str(get_rms_avr(int(argv[4]), x)))
-    res = get_rms_avr(int(argv[4]), x)
-    res = m.trunc(res * 100)
-    print(str(res / 100))
+    
+    z = neutrinos()
+    init_class(argv, z)
+
+    loop(z)
+    #print("H: " + str(harmonic_avr_single(int(argv[2]), 299042, int(argv[1]), int(argv[3]))))
 
 
 if (__name__ == "__main__"):
