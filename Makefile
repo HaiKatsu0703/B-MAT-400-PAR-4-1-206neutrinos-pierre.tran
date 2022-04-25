@@ -14,6 +14,11 @@ NAME =	206neutrinos
 all:
 	cp --o $(OBJ) $(NAME)
 
+exe:
+	cp --o $(OBJ) $(NAME)
+	clear
+	./206neutrinos 12000 297514 297912 4363
+
 clean:
 	rm $(NAME)
 

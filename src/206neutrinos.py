@@ -55,11 +55,21 @@ def loop(z):
         z.a_mean = arith_mean(z.nv, z.a_mean, int(str_input))
         print("\tNumber of values:    " + str(z.nv))
         z.r_mean = get_rms_avr(z.sd, z.a_mean)
+        
         z.r_mean = m.trunc(z.r_mean * 100)
-        print("\tStandard deviation:  " + str(0))
+        z.r_mean /= 100
+
+        deviation = m.sqrt(m.pow(z.r_mean, 2) - pow(z.a_mean, 2))
+        #h = z.nv / ((1 / z.h_mean) + ((z.nv - 1) / z.h_mean))
+
+        z.h_mean = harmonic_avr_single(z.a_mean, int(str_input), z.nv, z.h_mean)
+        z.h_mean = m.trunc(z.h_mean * 100)
+        z.h_mean /= 100
+
+        print("\tStandard deviation:  " + str(round(deviation, 2)))
         print("\tArithmetic mean:     " + str(round(z.a_mean, 2)))
-        print("\tRoot mean square:    " + str(z.r_mean / 100))
-        print("\tHarmonic mean:       " + str(0) + "\n")
+        print("\tRoot mean square:    " + str(z.r_mean))
+        print("\tHarmonic mean:       " + str(z.h_mean) + "\n")
 
 
 def main(argv):
