@@ -20,9 +20,16 @@ def error(argv):
             return False
     return True
 
+def arith_mean(n, a, new_value):
+    res = 0
+    i = 0
+    res = ((a * n) + new_value) / (n + 1)
+    return round(res,2)
+
 def main(argv):
     if error(argv) == False:
         exit(84)
+    arith_mean(int(argv[1]), int(argv[2]), 299042);
 
 
 if (__name__ == "__main__"):
