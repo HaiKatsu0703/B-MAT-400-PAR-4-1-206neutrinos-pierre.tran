@@ -6,6 +6,7 @@
 ## 206neutrinos
 ##
 
+from os import truncate
 from src.calc import get_rms_avr
 import math as m
 import sys
@@ -32,7 +33,9 @@ def main(argv):
         exit(84)
     x = arith_mean(int(argv[1]), int(argv[2]), 299042);
     print("rms:" + str(get_rms_avr(int(argv[4]), x)))
-    print("%.2f" % (get_rms_avr(int(argv[4]), x)))
+    res = get_rms_avr(int(argv[4]), x)
+    res = m.trunc(res * 100)
+    print(str(res / 100))
 
 
 if (__name__ == "__main__"):
