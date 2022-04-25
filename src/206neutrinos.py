@@ -6,6 +6,7 @@
 ## 206neutrinos
 ##
 
+from src.calc import get_rms_avr
 import math as m
 import sys
 
@@ -24,12 +25,14 @@ def arith_mean(n, a, new_value):
     res = 0
     i = 0
     res = ((a * n) + new_value) / (n + 1)
-    return round(res,2)
+    return (res)
 
 def main(argv):
     if error(argv) == False:
         exit(84)
-    arith_mean(int(argv[1]), int(argv[2]), 299042);
+    x = arith_mean(int(argv[1]), int(argv[2]), 299042);
+    print("rms:" + str(get_rms_avr(int(argv[4]), x)))
+    print("%.2f" % (get_rms_avr(int(argv[4]), x)))
 
 
 if (__name__ == "__main__"):
