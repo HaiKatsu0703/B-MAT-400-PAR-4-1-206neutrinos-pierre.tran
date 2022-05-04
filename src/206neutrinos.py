@@ -66,7 +66,7 @@ def loop(z):
         print("\tNumber of values:    " + str(z.nv))
         print("\tStandard deviation:  " + str(round(deviation, 2)))
         print("\tArithmetic mean:     " + str(round(z.a_mean, 2)))
-        print("\tRoot mean square:    " + str(z.r_mean))
+        print("\tRoot mean square:    " + str(round(z.r_mean, 2)))
         print("\tHarmonic mean:       " + str(z.h_mean) + "\n")
 
 
