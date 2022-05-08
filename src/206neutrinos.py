@@ -60,8 +60,8 @@ def loop(z):
         deviation = m.sqrt(m.pow(z.r_mean, 2) - pow(z.a_mean, 2))
 
         z.h_mean = harmonic_avr_single(z.a_mean, int(str_input), z.nv, z.h_mean)
-        z.h_mean = m.trunc(z.h_mean * 100)
-        z.h_mean /= 100
+        ##z.h_mean = m.trunc(z.h_mean * 100)
+        ##z.h_mean /= 100
 
         print("\tNumber of values:    " + str(z.nv))
         print("\tStandard deviation:  " + str(round(deviation, 2)))
